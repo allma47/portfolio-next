@@ -1,10 +1,10 @@
 // EDIT ME: all site content lives here.
-export const BRAND = 'YN';           // initials or brand name
-export const NAME = 'Your Name';
+export const BRAND = 'ALL MA';           // initials or brand name
+export const NAME = 'ALL MAHDIe';
 export const CONTACTS = [
-  { label: 'Email', value: 'you@example.com' },
-  { label: 'WhatsApp', value: '+213 000 00 00 00' },
-  { label: 'Telegram', value: '@your_handle' },
+  { label: 'Email', value: 'Mahdi @example.com' },
+  { label: 'WhatsApp', value: '+213 123 45 67' },
+  { label: 'Telegram', value: '@reevs47' },
 ];
 export const SOCIALS = [
   { label: 'GitHub', href: 'https://github.com/your-username' },
@@ -17,6 +17,7 @@ export const heroFlow = [
   { label: 'AI Qualification & RAG Agent', badge: '1.4s' },
   { label: 'QA Verification Node', badge: 'pass' },
   { label: 'CRM Sync & Draft Reply', badge: 'synced' },
+  { label: 'Advanced Chatbot and Lead Capture', badge: 'New Lead Added' },
 ];
 
 export const projects = [
