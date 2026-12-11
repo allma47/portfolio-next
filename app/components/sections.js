@@ -177,8 +177,7 @@ export function Projects() {
       <SectionHead tag="// featured systems" title="Automation systems in production" text="Each one solves a specific operational bottleneck. Open a card for the full architecture." />
       <div className="grid gap-5 md:grid-cols-2">
         {projects.map((p) => (
-          <article key={p.id} className="flex flex-col gap-4 rounded-xl border border-zinc-800 bg-card p-6 transition hover:border-zinc-700">
-            <span className={`${mono} text-emerald-500`}>{p.tag}</span>
+          <article key={p.id} className={`flex flex-col gap-4 rounded-xl border border-zinc-800 bg-card p-6 transition hover:border-zinc-700 ${projects.length % 2 === 1 && p.id === projects[projects.length - 1].id ? 'md:col-span-2' : ''}`}>            <span className={`${mono} text-emerald-500`}>{p.tag}</span>
             <h3 className="text-lg font-semibold">{p.title}</h3>
             <p className="text-sm text-zinc-400">{p.summary}</p>
             <MiniFlow nodes={p.flow} />
