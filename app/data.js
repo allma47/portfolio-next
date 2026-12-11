@@ -1,10 +1,10 @@
 // EDIT ME: all site content lives here.
 export const BRAND = 'ALL MA';           // initials or brand name
-export const NAME = 'ALL MAHDIe';
+export const NAME = 'ALL MAHDI';
 export const CONTACTS = [
-  { label: 'Email', value: 'Mahdi @example.com' },
+  { label: 'Email', value: 'Mahdi@example.com' },
   { label: 'WhatsApp', value: '+213 123 45 67' },
-  { label: 'Telegram', value: '@reevs47' },
+  { label: 'Telegram', value: '@47' },
 ];
 export const SOCIALS = [
   { label: 'GitHub', href: 'https://github.com/your-username' },
