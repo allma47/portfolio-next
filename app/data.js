@@ -44,8 +44,7 @@ export const projects = [
     tag: 'Lead Management & CRM Pipeline',
     title: 'Travel Agency Inquiry Hub',
     problem: 'Inquiries arrive from a website form and a shared inbox, get re-typed into spreadsheets by hand, and there is no consistent way to tell which lead to answer first.',
-    summary: 'Centralized lead pipeline for travel agencies. Website-form and Gmail inquiries are normalized, validated and stored as structured leads in Supabase, scored with transparent business rules, and tracked from new to won or lost. When details are missing, a Gemini-drafted reply is staged in Gmail Drafts for the agent to review, and the team is alerted on Telegram with the lead priority.',
-    metrics: ['Rule-based lead priority', 'Human-in-the-loop drafts', 'Full lead lifecycle tracking'],
+    summary: 'Centralized lead pipeline for travel agencies. Website-form and Gmail inquiries are validated, stored as structured leads in Supabase, scored with transparent business rules and tracked from new to won or lost. A reply is drafted only when information is missing, and complete leads go straight to an agent for follow-up.',    metrics: ['Rule-based lead priority', 'Human-in-the-loop drafts', 'Full lead lifecycle tracking'],
     stack: ['n8n', 'Google Gemini', 'Supabase', 'Gmail API', 'Telegram Bot API'],
     flow: ['Form / Gmail', 'Validate', 'Score', 'Supabase', 'Notify'],
     breakdown: [
@@ -56,6 +55,8 @@ export const projects = [
       'A transparent rule set scores urgency, budget per person, group size and travel type, and stores the reasons next to the high, medium or low priority.',
       'Missing details trigger a Gemini-drafted reply in the customer language, saved to Gmail Drafts for the agent to review and send. Nothing is auto-sent.',
       'The agent team gets a Telegram alert with the priority and missing items. Sending a reply or updating the status webhook moves the lead through its lifecycle, and workflow errors alert the admin.',
+      'If details are missing, Gemini drafts a request for only those details and saves it to Gmail Drafts for review. Complete leads skip the draft.',
+      'The agent gets a Telegram alert either way, and sent replies or status updates move the lead from new to won or lost.',    
     ],
   },
   {
