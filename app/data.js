@@ -43,9 +43,7 @@ export const projects = [
   id: 'inquiry-hub',
   tag: 'Lead Management & CRM Pipeline',
   title: 'Travel Agency Inquiry Hub',
-
   problem: 'Website inquiries and shared inboxes quickly become difficult to manage. Leads get buried, follow-ups become inconsistent, duplicate submissions clutter records, and urgent booking requests can go unnoticed.',
-
   summary: 'A centralized workspace that turns website and email inquiries into organized, trackable leads. Every inquiry is checked, prioritized using clear business rules, and kept up to date without creating duplicate records. When important trip details are missing, a reply draft is prepared in the traveler’s language for staff approval. Nothing is ever sent automatically.',
   metrics: [
     'No automatic replies',
@@ -66,6 +64,7 @@ export const projects = [
     'Replies and status changes keep the lead pipeline updated, while failures are flagged for human attention instead of going unnoticed.'
   ]
 },
+  {
     id: 'lead-qualifier',
     tag: 'Conversational AI & Voice',
     title: 'Omnichannel WhatsApp & Telegram Lead Qualifier',
