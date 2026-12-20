@@ -40,26 +40,36 @@ export const projects = [
     ],
   },
     {
-    id: 'inquiry-hub',
-    tag: 'Lead Management & CRM Pipeline',
-    title: 'Travel Agency Inquiry Hub',
-    problem: 'Inquiries arrive from a website form and a shared inbox, get re-typed into spreadsheets by hand, and there is no consistent way to tell which lead to answer first.',
-    summary: 'Centralized lead pipeline for travel agencies. Website-form and Gmail inquiries are validated, stored as structured leads in Supabase, scored with transparent business rules and tracked from new to won or lost. A reply is drafted only when information is missing, and complete leads go straight to an agent for follow-up.',    metrics: ['Rule-based lead priority', 'Human-in-the-loop drafts', 'Full lead lifecycle tracking'],
-    stack: ['n8n', 'Google Gemini', 'Supabase', 'Gmail API', 'Telegram Bot API'],
-    flow: ['Form / Gmail', 'Validate', 'Score', 'Supabase', 'Notify'],
-    breakdown: [
-      'An authenticated webhook receives website-form submissions, and a Gmail trigger picks up new email inquiries while filtering out promotions and no-reply senders.',
-      'For emails, Gemini extracts destination, dates, passengers, budget and travel type into a strict JSON schema. Email text is treated as data, never as instructions.',
-      'Deterministic nodes validate dates, passenger counts, budgets, currencies and travel types, then list exactly which details are still missing.',
-      'Each inquiry is matched against existing leads so follow-ups update the same record instead of creating duplicates.',
-      'A transparent rule set scores urgency, budget per person, group size and travel type, and stores the reasons next to the high, medium or low priority.',
-      'Missing details trigger a Gemini-drafted reply in the customer language, saved to Gmail Drafts for the agent to review and send. Nothing is auto-sent.',
-      'The agent team gets a Telegram alert with the priority and missing items. Sending a reply or updating the status webhook moves the lead through its lifecycle, and workflow errors alert the admin.',
-      'If details are missing, Gemini drafts a request for only those details and saves it to Gmail Drafts for review. Complete leads skip the draft.',
-      'The agent gets a Telegram alert either way, and sent replies or status updates move the lead from new to won or lost.',    
-    ],
-  },
-  {
+  id: 'inquiry-hub',
+  tag: 'Lead Management & CRM Pipeline',
+  title: 'Travel Agency Inquiry Hub',
+
+  problem: 'Website inquiries and shared inboxes quickly become difficult to manage. Leads get buried, follow-ups become inconsistent, duplicate submissions clutter records, and urgent booking requests can go unnoticed.',
+
+  summary: 'A centralized workspace that turns website and email inquiries into organized, trackable leads. Every inquiry is checked, prioritized using clear business rules, and kept up to date without creating duplicate records. When important trip details are missing, a reply draft is prepared in the traveler’s language for staff approval. Nothing is ever sent automatically.',
+
+  metrics: [
+    'No automatic replies',
+    'No duplicate lead records',
+    'Clear inquiry prioritization',
+    'Full lead lifecycle tracking'
+  ],
+
+  stack: ['n8n', 'Google Gemini', 'Supabase', 'Gmail API', 'Telegram Bot API'],
+
+  flow: ['Capture', 'Organize', 'Prioritize', 'Draft & Alert', 'Track'],
+
+  breakdown: [
+    'Website forms and Gmail inquiries flow into one workspace, while promotional emails and automated notifications are filtered out.',
+    'Traveler messages are converted into structured trip information, including destination, dates, passengers, budget, currency, and travel preferences.',
+    'Information is checked before being saved, helping prevent invalid or incomplete records.',
+    'Repeated submissions do not create duplicate leads. When travelers update their requests, the existing record is updated and changes are logged.',
+    'Every inquiry receives a transparent priority based on departure urgency, budget per person, group size, trip type, and information completeness.',
+    'When essential trip details are missing, a reply draft is prepared in the traveler’s language and saved in Gmail for staff approval.',
+    'The team receives Telegram notifications with lead priority, missing information, and pending drafts.',
+    'Replies and status changes keep the lead pipeline updated, while failures are flagged for human attention instead of going unnoticed.'
+  ]
+}
     id: 'lead-qualifier',
     tag: 'Conversational AI & Voice',
     title: 'Omnichannel WhatsApp & Telegram Lead Qualifier',
