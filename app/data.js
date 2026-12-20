@@ -47,18 +47,14 @@ export const projects = [
   problem: 'Website inquiries and shared inboxes quickly become difficult to manage. Leads get buried, follow-ups become inconsistent, duplicate submissions clutter records, and urgent booking requests can go unnoticed.',
 
   summary: 'A centralized workspace that turns website and email inquiries into organized, trackable leads. Every inquiry is checked, prioritized using clear business rules, and kept up to date without creating duplicate records. When important trip details are missing, a reply draft is prepared in the traveler’s language for staff approval. Nothing is ever sent automatically.',
-
   metrics: [
     'No automatic replies',
     'No duplicate lead records',
     'Clear inquiry prioritization',
     'Full lead lifecycle tracking'
   ],
-
   stack: ['n8n', 'Google Gemini', 'Supabase', 'Gmail API', 'Telegram Bot API'],
-
   flow: ['Capture', 'Organize', 'Prioritize', 'Draft & Alert', 'Track'],
-
   breakdown: [
     'Website forms and Gmail inquiries flow into one workspace, while promotional emails and automated notifications are filtered out.',
     'Traveler messages are converted into structured trip information, including destination, dates, passengers, budget, currency, and travel preferences.',
@@ -69,7 +65,7 @@ export const projects = [
     'The team receives Telegram notifications with lead priority, missing information, and pending drafts.',
     'Replies and status changes keep the lead pipeline updated, while failures are flagged for human attention instead of going unnoticed.'
   ]
-}
+},
     id: 'lead-qualifier',
     tag: 'Conversational AI & Voice',
     title: 'Omnichannel WhatsApp & Telegram Lead Qualifier',
