@@ -2,7 +2,7 @@
 export const BRAND = 'ALL MA';           // initials or brand name
 export const NAME = 'ALL MAHDI';
 export const CONTACTS = [
-  { label: 'Email', value: 'Mahdi@example.com' },
+  { label: 'Email', value: 'allmadev@igocorp.app' },
   { label: 'WhatsApp', value: '+213 123 45 67' },
   { label: 'Telegram', value: '@47' },
 ];
