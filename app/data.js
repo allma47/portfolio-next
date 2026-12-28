@@ -47,7 +47,33 @@ export const projects = [
     'Replies and status changes keep the lead pipeline updated, while failures are flagged for human attention instead of going unnoticed.'
   ]
 },
-  
+
+   {
+    id: 'quotation-assistant',
+    tag: 'AI Quotation & Human Approval',
+    title: 'AI Travel Quotation Assistant',
+    problem: 'Agents spend hours researching options and writing quotations by hand. Prices change and offers expire, and a quote can be sent twice or with outdated prices if nobody checks the details first.',
+    summary: 'An approval-based quotation workflow. An agent submits a trip request with selected catalog items. The system validates the input, checks prices against business rules, drafts a day-by-day itinerary in French, and generates a PDF. The quote goes to an approver in Telegram. Only after approval is it rechecked and emailed. Nothing is sent without a human decision.',
+    metrics: [
+      'Human approval before every send',
+      'Prices rechecked before sending',
+      'Duplicate quotes blocked',
+      'Versioned quote history'
+    ],
+    stack: ['n8n', 'PostgreSQL', 'Groq LLM', 'Gotenberg', 'Telegram Bot API', 'Gmail API'],
+    flow: ['Request', 'Validate', 'Draft', 'Approve', 'Send'],
+    breakdown: [
+      'The agent submits a request ID and catalog codes with quantities or room-nights through a form.',
+      'Input is validated. Malformed lines, repeated codes and invalid numbers are rejected with a clear error.',
+      'The trip request and catalog items are loaded from PostgreSQL.',
+      'Business rules run in code, not in the AI: expired prices are rejected, destinations must match, currencies must be consistent, and hotel nights cannot exceed the trip length. Totals are calculated in code.',
+      'An LLM writes a French day-by-day itinerary using only the listed items. The prompt forbids inventing hotels, flights, prices, availability and booking confirmations.',
+      'The HTML is rendered to a PDF with headless Chromium through Gotenberg.',
+      'The quote is saved as a new version. A submission key blocks duplicate quotes.',
+      'The PDF is sent to a Telegram approval chat with Approve and Reject buttons. Only allowed approvers can act.',
+      'On approval, the price is rechecked and the send is claimed atomically, so the same quote cannot go out twice. The PDF is emailed and the quote is marked as sent. Rejections and errors are reported back to the team.'
+    ]
+  },
   {
     id: 'predeparture',
     tag: 'Lifecycle & Document OCR',
