@@ -47,12 +47,11 @@ export const projects = [
     'Replies and status changes keep the lead pipeline updated, while failures are flagged for human attention instead of going unnoticed.'
   ]
 },
-
   {
     id: 'quotation-assistant',
     // Optional media, shown in the project modal. Example:
     media: {
-       screenshots: [{ src: '/storage/blob/main/travel-agency-inquiry-hub-v2.png?raw=true', alt: 'Workflow snapshot', width: 1280, height: 800, caption: 'Workflow Screenshot' }],
+       screenshots: [{ src: '/storage/blob/main/inquiry-hub-workflow.webp?raw=true', alt: 'Workflow snapshot', width: 1280, height: 800, caption: 'Workflow Screenshot' }],
     //   video: { src: '/projects/quotation-assistant/demo.mp4', poster: '/projects/quotation-assistant/demo-poster.webp' },
     //   // or hosted: video: { embed: 'https://www.youtube-nocookie.com/embed/VIDEO_ID' },
      },
