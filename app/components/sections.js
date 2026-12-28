@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Check, ChevronRight, Copy, GitMerge, Send, Server, Terminal, UserCheck, X } from 'lucide-react';
 import { BRAND, NAME, CONTACTS, SOCIALS, heroFlow, projects, principles, stack, auditSteps } from '../data';
@@ -125,6 +126,56 @@ function Badges({ items, accent }) {
   );
 }
 
+function ProjectMedia({ media, title }) {
+  if (!media) return null;
+  const shots = media.screenshots ?? [];
+  const video = media.video;
+  if (!shots.length && !video) return null;
+  return (
+    <div className="mt-6 space-y-4">
+      <h4 className="text-sm font-medium">Demo</h4>
+      {video && (
+        <div className="overflow-hidden rounded-lg border border-zinc-800 bg-zinc-950">
+          {video.embed ? (
+            <iframe
+              src={video.embed}
+              title={`${title} demo video`}
+              className="aspect-video w-full"
+              loading="lazy"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          ) : (
+            <video
+              src={video.src}
+              poster={video.poster}
+              className="aspect-video w-full"
+              controls
+              muted
+              playsInline
+              preload="none"
+              aria-label={`${title} demo video`}
+            />
+          )}
+        </div>
+      )}
+      {shots.map((shot) => (
+        <figure key={shot.src} className="overflow-hidden rounded-lg border border-zinc-800">
+          <Image
+            src={shot.src}
+            alt={shot.alt}
+            width={shot.width}
+            height={shot.height}
+            sizes="(min-width: 768px) 42rem, 100vw"
+            className="h-auto w-full"
+          />
+          {shot.caption && <figcaption className="px-3 py-2 text-xs text-zinc-500">{shot.caption}</figcaption>}
+        </figure>
+      ))}
+    </div>
+  );
+}
+
 function Modal({ p, onClose }) {
   useEffect(() => {
     const h = (e) => e.key === 'Escape' && onClose();
@@ -161,6 +212,7 @@ function Modal({ p, onClose }) {
             </li>
           ))}
         </ol>
+        <ProjectMedia media={p.media} title={p.title} />
         <div className="mt-6 space-y-3">
           <Badges items={p.metrics} accent />
           <Badges items={p.stack} />
