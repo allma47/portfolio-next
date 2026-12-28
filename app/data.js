@@ -55,7 +55,7 @@ export const projects = [
        screenshots: [{ src: '/storage/blob/main/travel-agency-inquiry-hub-v2.png?raw=true', alt: 'Workflow snapshot', width: 1280, height: 800, caption: 'Workflow Screenshot' }],
     //   video: { src: '/projects/quotation-assistant/demo.mp4', poster: '/projects/quotation-assistant/demo-poster.webp' },
     //   // or hosted: video: { embed: 'https://www.youtube-nocookie.com/embed/VIDEO_ID' },
-    // },
+     },
 
     tag: 'AI Quotation & Human Approval',
     title: 'AI Travel Quotation Assistant',
