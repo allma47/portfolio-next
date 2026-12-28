@@ -51,8 +51,8 @@ export const projects = [
   {
     id: 'quotation-assistant',
     // Optional media, shown in the project modal. Example:
-    // media: {
-    //   screenshots: [{ src: '/projects/quotation-assistant/form.webp', alt: 'Quote request form', width: 1280, height: 800, caption: 'Agent request form' }],
+    media: {
+       screenshots: [{ src: '/storage/blob/main/travel-agency-inquiry-hub-v2.png?raw=true', alt: 'Workflow snapshot', width: 1280, height: 800, caption: 'Workflow Screenshot' }],
     //   video: { src: '/projects/quotation-assistant/demo.mp4', poster: '/projects/quotation-assistant/demo-poster.webp' },
     //   // or hosted: video: { embed: 'https://www.youtube-nocookie.com/embed/VIDEO_ID' },
     // },
