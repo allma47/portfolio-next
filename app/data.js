@@ -48,31 +48,37 @@ export const projects = [
   ]
 },
 
-   {
+  {
     id: 'quotation-assistant',
+    // Optional media, shown in the project modal. Example:
+    // media: {
+    //   screenshots: [{ src: '/projects/quotation-assistant/form.webp', alt: 'Quote request form', width: 1280, height: 800, caption: 'Agent request form' }],
+    //   video: { src: '/projects/quotation-assistant/demo.mp4', poster: '/projects/quotation-assistant/demo-poster.webp' },
+    //   // or hosted: video: { embed: 'https://www.youtube-nocookie.com/embed/VIDEO_ID' },
+    // },
+
     tag: 'AI Quotation & Human Approval',
     title: 'AI Travel Quotation Assistant',
-    problem: 'Agents spend hours researching options and writing quotations by hand. Prices change and offers expire, and a quote can be sent twice or with outdated prices if nobody checks the details first.',
-    summary: 'An approval-based quotation workflow. An agent submits a trip request with selected catalog items. The system validates the input, checks prices against business rules, drafts a day-by-day itinerary in French, and generates a PDF. The quote goes to an approver in Telegram. Only after approval is it rechecked and emailed. Nothing is sent without a human decision.',
+    problem: 'Preparing travel quotations manually takes time. Agents must select travel services, verify prices, calculate totals, and format itineraries. Changing prices and outdated offers can lead to costly mistakes, inconsistent quotations, and delays in responding to customers.',
+    summary: 'Turn selected travel options into professional, ready-to-review quotations. The system validates trip details, checks catalog prices against agency rules, generates a French day-by-day itinerary, and creates a branded PDF. An authorized team member reviews and approves each quotation through Telegram. Prices are checked again during approval, and nothing is emailed without human authorization.',
     metrics: [
-      'Human approval before every send',
-      'Prices rechecked before sending',
-      'Duplicate quotes blocked',
-      'Versioned quote history'
+    'Human approval before delivery',
+    'Pricing rechecked at approval',
+    'Duplicate submission protection',
+    'Versioned quotation records'
     ],
     stack: ['n8n', 'PostgreSQL', 'Groq LLM', 'Gotenberg', 'Telegram Bot API', 'Gmail API'],
-    flow: ['Request', 'Validate', 'Draft', 'Approve', 'Send'],
+    flow: ['Request', 'Validate', 'Generate', 'Approve', 'Deliver'],
     breakdown: [
-      'The agent submits a request ID and catalog codes with quantities or room-nights through a form.',
-      'Input is validated. Malformed lines, repeated codes and invalid numbers are rejected with a clear error.',
-      'The trip request and catalog items are loaded from PostgreSQL.',
-      'Business rules run in code, not in the AI: expired prices are rejected, destinations must match, currencies must be consistent, and hotel nights cannot exceed the trip length. Totals are calculated in code.',
-      'An LLM writes a French day-by-day itinerary using only the listed items. The prompt forbids inventing hotels, flights, prices, availability and booking confirmations.',
-      'The HTML is rendered to a PDF with headless Chromium through Gotenberg.',
-      'The quote is saved as a new version. A submission key blocks duplicate quotes.',
-      'The PDF is sent to a Telegram approval chat with Approve and Reject buttons. Only allowed approvers can act.',
-      'On approval, the price is rechecked and the send is claimed atomically, so the same quote cannot go out twice. The PDF is emailed and the quote is marked as sent. Rejections and errors are reported back to the team.'
-    ]
+    'An agent submits a trip request and selects the required travel services and quantities through a simple form.',
+    'The system checks the submitted information, rejecting malformed entries, invalid quantities, and repeated catalog selections.',
+    'Customer, trip, and catalog information is retrieved from PostgreSQL.',
+    'Business rules validate destinations, currencies, price validity, and hotel-night limits. All quotation totals are calculated in code, not by AI.',
+    'AI generates a French day-by-day itinerary using the selected travel services and the customer preferences, without being allowed to invent additional hotels, flights, prices, or availability.',
+    'A branded PDF quotation is generated with the itinerary, travel details, itemized pricing, and total amount.',
+    'Each quotation is saved with its version and submission key to help prevent duplicate submissions and preserve quotation history.',
+    'The PDF is sent to an authorized Telegram approval chat, where a team member can approve or reject it.',
+    'Upon approval, catalog prices and validity are checked again before the PDF is emailed to the customer. The quotation status is updated and a follow-up record is scheduled.'  ]
   },
   {
     id: 'predeparture',
