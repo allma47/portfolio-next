@@ -1,15 +1,15 @@
 // EDIT ME: all site content lives here.
-export const BRAND = 'ALL MA';           // initials or brand name
-export const NAME = 'ALL MAHDI';
+export const BRAND = 'ALLMADEV';           // initials or brand name
+export const NAME = 'ALLMA AUTOMATIONS';
 export const CONTACTS = [
-  { label: 'Email', value: 'allmadev@igocorp.app' },
+  { label: 'Email', value: 'allmatech@igocorp.app' },
   { label: 'WhatsApp', value: '+213 123 45 67' },
-  { label: 'Telegram', value: '@47' },
+  { label: 'Telegram', value: '@allma_tech' },
 ];
 export const SOCIALS = [
   { label: 'GitHub', href: 'https://github.com/your-username' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/your-username' },
-  { label: 'Telegram', href: 'https://t.me/your_handle' },
+  { label: 'Telegram', href: 'https://t.me/allma_tech' },
 ];
 
 export const heroFlow = [
@@ -21,24 +21,7 @@ export const heroFlow = [
 ];
 
 export const projects = [
-  {
-    id: 'inquiry-engine',
-    tag: 'Multi-Agent Orchestration',
-    title: 'AI Travel Inquiry & QA Reply Engine',
-    problem: 'Slow, inconsistent replies to travel inquiries in several languages.',
-    summary: 'Automated multilingual (English, French, Arabic/Darija) inquiry processing. Extracts trip requirements, queries a structured Markdown RAG knowledge base for accurate package pricing, drafts tailored email replies, and runs a secondary QA verification agent before saving to Gmail Drafts for one-click staff approval.',
-    metrics: ['3 min → 15 sec response time', 'Human-in-the-loop QA'],
-    stack: ['n8n', 'Gemini 2.5 Flash', 'RAG / Vector Search', 'Gmail API', 'Google Sheets'],
-    flow: ['Gmail', 'Extract', 'RAG', 'QA', 'Draft'],
-    breakdown: [
-      'Gmail trigger picks up a new inquiry and detects its language.',
-      'An extraction agent pulls destination, dates, travelers and budget into structured JSON.',
-      'A RAG step queries the Markdown knowledge base for the matching package and pricing.',
-      'A drafting agent writes a tailored reply in the client language.',
-      'A second QA agent checks facts and prices against the knowledge base.',
-      'The verified reply is saved to Gmail Drafts and the lead is logged to Google Sheets for staff approval.',
-    ],
-  },
+
     {
   id: 'inquiry-hub',
   tag: 'Lead Management & CRM Pipeline',
@@ -64,23 +47,7 @@ export const projects = [
     'Replies and status changes keep the lead pipeline updated, while failures are flagged for human attention instead of going unnoticed.'
   ]
 },
-  {
-    id: 'lead-qualifier',
-    tag: 'Conversational AI & Voice',
-    title: 'Omnichannel WhatsApp & Telegram Lead Qualifier',
-    problem: 'Leads going cold outside office hours, and voice notes nobody has time to listen to.',
-    summary: 'Centralized lead pipeline for travel agencies. Website-form and Gmail inquiries are validated, stored as structured leads in Supabase, scored with transparent business rules and tracked from new to won or lost. Missing details trigger a Gemini-drafted reply in Gmail Drafts for agent review, and the team is alerted on Telegram.',    metrics: ['Voice + text support', 'Official Meta API compliant'],
-    stack: ['n8n', 'Whisper-large-v3', 'Meta Cloud API', 'Structured Output Parsers'],
-    flow: ['WhatsApp', 'Whisper', 'Agent', 'Rules', 'CRM'],
-        breakdown: [
-      'A webhook receives website-form submissions, and a Gmail trigger picks up new email inquiries.',
-      'Gemini extracts destination, dates, passengers and budget from emails into a strict JSON schema.',
-      'Deterministic nodes validate dates, numbers and currencies, and list exactly what is still missing.',
-      'Business rules score each lead for urgency, budget and group size, and store the reasons with the priority.',
-      'Missing details trigger a Gemini-drafted reply saved to Gmail Drafts for the agent to review. Nothing is auto-sent.',
-      'A Telegram alert notifies the agents, and sent replies or status updates move the lead from new to won or lost.',
-    ],
-  },
+  
   {
     id: 'predeparture',
     tag: 'Lifecycle & Document OCR',
